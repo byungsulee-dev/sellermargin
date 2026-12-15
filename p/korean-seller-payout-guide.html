@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 셀러 정산 가이드 — 페이오니어(Payoneer) vs 원화 정산 비교 (2026년 12월)</title>
+<meta name="description" content="Etsy는 Payoneer로 달러, Gumroad은 카카오뱅크로 원화, Notion은 Stripe로 정산합니다. 정산 통로별 환전·송금 비용과 최소 지급액, $9.99 상품의 실제 통장 입금액을 비교했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://byungsulee-dev.github.io/sellermargin/p/korean-seller-payout-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="셀러마진">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="한국 셀러 정산 가이드 — 페이오니어 vs 원화 정산">
+<meta property="og:description" content="Etsy는 Payoneer로 달러, Gumroad은 카카오뱅크로 원화, Notion은 Stripe로 정산합니다. 정산 통로별 환전·송금 비용과 최소 지급액, $9.99 상품의 실제 통장 입금액을 비교했습니다.">
+<meta property="og:url" content="https://byungsulee-dev.github.io/sellermargin/p/korean-seller-payout-guide.html">
+<meta property="og:image" content="https://byungsulee-dev.github.io/sellermargin/assets/og-cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="셀러마진 — 해외 디지털 상품 실수령·정산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://byungsulee-dev.github.io/sellermargin/assets/og-cover.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "한국 셀러 정산 가이드 — 페이오니어(Payoneer) vs 원화 정산 비교 (2026년 12월)",
+  "description": "Etsy는 Payoneer로 달러, Gumroad은 카카오뱅크로 원화, Notion은 Stripe로 정산합니다. 정산 통로별 환전·송금 비용과 최소 지급액, $9.99 상품의 실제 통장 입금액을 비교했습니다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "mainEntityOfPage": "https://byungsulee-dev.github.io/sellermargin/p/korean-seller-payout-guide.html",
+  "author": {
+    "@type": "Organization",
+    "name": "셀러마진"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "셀러마진",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://byungsulee-dev.github.io/sellermargin/assets/og-cover.png"
+    }
+  },
+  "image": "https://byungsulee-dev.github.io/sellermargin/assets/og-cover.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "셀러마진",
+      "item": "https://byungsulee-dev.github.io/sellermargin/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://byungsulee-dev.github.io/sellermargin/p/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "페이오니어 vs 원화 정산 가이드",
+      "item": "https://byungsulee-dev.github.io/sellermargin/p/korean-seller-payout-guide.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Etsy 정산에 Payoneer가 꼭 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국 셀러 기준으로는 필요합니다. Etsy는 한국을 포함한 일부 국가에서 Etsy Payments 정산 계좌를 Payoneer로만 연결할 수 있고, 신용카드 등록도 함께 요구합니다(2026-12-15 Etsy 셀러 온보딩 화면에서 확인). Payoneer 계정 개설은 무료지만, 달러를 원화로 출금할 때 환전·송금 비용이 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원화로 바로 받는 플랫폼은 어디인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gumroad은 카카오뱅크 같은 국내 계좌로 원화 정산(SWIFT)이 되고, 크몽은 등록한 국내 계좌로 원화로 들어옵니다. 다만 Gumroad은 최소 $100(원화 약 4만 원)이 쌓여야 지급되고, 매출이 작으면 첫 정산이 몇 달 뒤로 밀립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Payoneer를 쓰면 얼마나 손해인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$9.99 상품 기준 Etsy 실수령은 10,855원, 여기서 출금·환전 2%를 빼면 10,638원입니다. 같은 가격의 Gumroad 원화 정산은 10,471원이라 차이는 167원입니다. 건당 차이는 작지만, 정산 주기(Etsy 매주 월)와 최소 지급액(Gumroad $100)이 현금 흐름에는 더 크게 작용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환율이 오르면 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "달러로 받은 뒤 원화로 바꾸는 구조라면 환율이 오를 때 원화 환산액이 늘어납니다. 반대로 원화로 바로 정산받는 Gumroad·크몽은 환율 영향을 거의 받지 않습니다. 계산할 때는 정산일 환율을 알 수 없으므로 2~3% 보수적으로 잡아 두는 편이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금은 어디서 떼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외 플랫폼이 Merchant of Record(Gumroad·Polar·Payhip·Notion)인 경우 판매세·부가세는 플랫폼이 처리하지만, 한국에서의 소득세 신고는 판매자 몫입니다. Adobe Stock처럼 미국 원천징수 대상인 곳은 W-8BEN 제출 여부에 따라 세율이 달라집니다. 이 글은 세무 조언이 아니므로 매출이 커지면 세무사와 상담하세요."
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">시</span>셀러마진 <small>SellerMargin</small></a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="../index.html">계산기</a>
+      <a href="index.html">플랫폼 목록</a>
+      <a href="korea-seller-guide.html">한국 셀러 가이드</a>
+      <a href="payout-calendar.html">정산일 정리</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<article>
+  <section class="hero">
+    <p class="small muted"><a href="../index.html">셀러마진</a> · <a href="index.html">가이드</a> · 정산 통로</p>
+    <h1>한국 셀러 정산 가이드 — 페이오니어 vs 원화 정산</h1>
+    <p class="lead">같은 $9.99를 팔아도 돈이 통장에 닿는 경로가 다릅니다. Etsy는 Payoneer를 거쳐 달러로,
+      Gumroad은 국내 계좌로 원화로, Notion은 Stripe로 정산합니다. 통로마다 환전·송금 비용과 최소 지급액이 달라
+      실제 입금액이 갈립니다.</p>
+    <div class="meta">
+      <span class="chip">요율 확인 2026-12-15</span>
+      <span class="chip gray">환율 1USD = 1,325.38원</span>
+      <span class="chip gray">6개 플랫폼</span>
+    </div>
+    <p class="mt16"><a class="btn primary" href="../index.html#payout">내 조건으로 정산일 계산</a>
+      <a class="btn" href="payout-calendar.html">정산일 표 보기</a></p>
+  </section>
+
+  <section class="card mt24">
+    <div class="card-head"><h2>정산 통로별 실제 입금액</h2><span class="hint">$9.99 상당 상품 1건 기준</span></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>플랫폼</th><th>정산 통화</th><th>받는 방법</th><th>주기·최소 금액</th><th class="r">보류</th><th class="r">출금·환전</th><th class="r">수수료 차감 후</th><th class="r">통장 입금</th></tr></thead>
+          <tbody><tr><td><b>엣시</b><br><span class="small muted">Etsy</span></td><td>USD</td><td class="small">Payoneer → 국내 은행(원화 출금)</td><td class="small">매주 월</td><td class="r num">없음</td><td class="r num">2.0%</td><td class="r num">10,855원</td><td class="r num"><b>10,638원</b></td></tr><tr><td><b>검로드</b><br><span class="small muted">Gumroad</span></td><td>USD</td><td class="small">카카오뱅크 원화 계좌 (SWIFT)</td><td class="small">매주 수 · 최소 $100.00</td><td class="r num">7일</td><td class="r num">없음</td><td class="r num">10,471원</td><td class="r num"><b>10,471원</b></td></tr><tr><td><b>노션 마켓</b><br><span class="small muted">Notion Marketplace</span></td><td>USD</td><td class="small">Stripe → 국내 계좌</td><td class="small">격주 목 · 최소 $20.00</td><td class="r num">14일</td><td class="r num">없음</td><td class="r num">11,518원</td><td class="r num"><b>11,518원</b></td></tr><tr><td><b>폴라</b><br><span class="small muted">Polar</span></td><td>USD</td><td class="small">Stripe Connect Express → 국내 계좌</td><td class="small">수동 출금 · 최소 $40.00</td><td class="r num">7일</td><td class="r num">없음</td><td class="r num">11,359원</td><td class="r num"><b>11,359원</b></td></tr><tr><td><b>페이힙</b><br><span class="small muted">Payhip</span></td><td>USD</td><td class="small">Stripe/PayPal 계좌</td><td class="small">즉시</td><td class="r num">없음</td><td class="r num">없음</td><td class="r num">11,796원</td><td class="r num"><b>11,796원</b></td></tr><tr><td><b>크몽</b><br><span class="small muted">Kmong</span></td><td>KRW</td><td class="small">등록 계좌(카카오뱅크)</td><td class="small">신청 시</td><td class="r num">2일</td><td class="r num">없음</td><td class="r num">10,371원</td><td class="r num"><b>10,371원</b></td></tr></tbody>
+        </table>
+      </div>
+      <p class="small muted mt16">‘수수료 차감 후’는 플랫폼·결제 수수료를 뺀 금액, ‘통장 입금’은 여기서 출금·환전 비용(데이터에 기록된 비율)을 한 번 더 뺀 금액입니다.
+        Payoneer·은행의 개별 수수료 정책은 시점에 따라 다르므로 실제 입금액은 조금 다를 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Payoneer 경유 vs 원화 직접 정산</h2></div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px">Payoneer 경유 (Etsy)</h3>
+          <ul class="small mt8" style="padding-left:18px;display:grid;gap:6px">
+            <li>한국은 Etsy Payments에 Payoneer 연결이 필수이고, 신용카드 등록도 함께 요구됩니다.</li>
+            <li>정산은 달러로 쌓이고, 원화 출금 때 약 2%의 환전·송금 비용이 붙습니다.</li>
+            <li>매주 월요일 정산이라 마켓 중에서는 현금이 도는 속도가 빠른 편입니다.</li>
+            <li>환율이 오르면 원화 환산액이 늘어나는 효과가 있습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:15px">원화 직접 정산 (Gumroad·크몽)</h3>
+          <ul class="small mt8" style="padding-left:18px;display:grid;gap:6px">
+            <li>Gumroad은 국내 계좌로 원화 정산(SWIFT)이 되고, 출금 환전 비용이 따로 붙지 않습니다.</li>
+            <li>대신 최소 $100이 쌓여야 지급되어 초기에는 정산이 늦습니다.</li>
+            <li>크몽은 구매 확정 후 2일 내 수익금이 잡히고, 출금 신청하면 영업일 1~2일입니다.</li>
+            <li>환율 변동을 신경 쓰지 않아도 됩니다.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="notice info mt16">$9.99 1건 기준으로 Etsy는 10,855원 → 출금 후 <b>10,638원</b>,
+        Gumroad은 <b>10,471원</b>입니다. Payoneer 비용을 넣으면 두 플랫폼 차이는 167원으로 거의 사라집니다.
+        선택 기준은 수수료가 아니라 <b>유입(트래픽)과 정산 시점</b>이 되어야 합니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>최소 지급액이 첫 정산을 늦춘다</h2><span class="hint">월 3건 판매 가정</span></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>플랫폼</th><th class="r">최소 지급액</th><th class="r">건당 실수령</th><th class="r">필요 건수</th><th class="r">월 3건이면</th></tr></thead>
+          <tbody><tr><td>검로드</td><td class="r num">$100.00</td><td class="r num">$7.90</td><td class="r num">13건</td><td class="r num">5개월째</td></tr><tr><td>노션 마켓</td><td class="r num">$20.00</td><td class="r num">$8.69</td><td class="r num">3건</td><td class="r num">1개월째</td></tr><tr><td>폴라</td><td class="r num">$40.00</td><td class="r num">$8.57</td><td class="r num">5건</td><td class="r num">2개월째</td></tr></tbody>
+        </table>
+      </div>
+      <p class="small muted mt16">Gumroad은 최소 $100이라 $9.99 상품을 13건 팔아야 첫 정산이 가능합니다. 월 3건 페이스면 첫 정산이 5개월째입니다.
+        반면 Notion은 최소 $20이라 3건이면 넘고, 보류 14일을 감안해도 첫 달 말이나 둘째 달에 받습니다.
+        초기 현금 흐름이 중요하다면 최소 금액이 낮은 플랫폼을 먼저 쓰는 편이 좋습니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>정산 전에 확인할 서류·계좌</h2></div>
+    <div class="card-body">
+      <ul class="small" style="padding-left:18px;display:grid;gap:8px">
+        <li><b>본인 명의 계좌</b> — 플랫폼 정산 계좌는 예금주가 판매자와 같아야 합니다. 법인·가족 계좌로 받으면 정산이 보류될 수 있습니다.</li>
+        <li><b>Payoneer 계정</b> — Etsy 한국 셀러는 필수입니다. 계정 개설은 무료지만 본인 확인 서류가 필요합니다.</li>
+        <li><b>W-8BEN</b> — Adobe Stock처럼 미국에서 로열티를 지급하는 곳은 세금 서류를 내지 않으면 최대 30%가 원천징수됩니다.</li>
+        <li><b>사업자·소득 신고</b> — 개인으로 시작할 수 있지만 반복 판매로 소득이 생기면 신고 의무가 생깁니다. 매출이 월 100만 원을 넘기 시작하면 세무사 상담을 권합니다.</li>
+      </ul>
+      <p class="small muted mt8">이 글은 세무·법률 조언이 아닙니다. 계좌·서류 요건은 플랫폼 정책에 따라 바뀌므로 정산 설정 화면의 안내를 우선하세요.</p>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <div class="card-head"><h2>자주 묻는 질문</h2></div>
+    <div class="card-body faq"><details open><summary>Etsy 정산에 Payoneer가 꼭 필요한가요?</summary><p>한국 셀러 기준으로는 필요합니다. Etsy는 한국을 포함한 일부 국가에서 Etsy Payments 정산 계좌를 Payoneer로만 연결할 수 있고, 신용카드 등록도 함께 요구합니다(2026-12-15 Etsy 셀러 온보딩 화면에서 확인). Payoneer 계정 개설은 무료지만, 달러를 원화로 출금할 때 환전·송금 비용이 붙습니다.</p></details><details><summary>원화로 바로 받는 플랫폼은 어디인가요?</summary><p>Gumroad은 카카오뱅크 같은 국내 계좌로 원화 정산(SWIFT)이 되고, 크몽은 등록한 국내 계좌로 원화로 들어옵니다. 다만 Gumroad은 최소 $100(원화 약 4만 원)이 쌓여야 지급되고, 매출이 작으면 첫 정산이 몇 달 뒤로 밀립니다.</p></details><details><summary>Payoneer를 쓰면 얼마나 손해인가요?</summary><p>$9.99 상품 기준 Etsy 실수령은 10,855원, 여기서 출금·환전 2%를 빼면 10,638원입니다. 같은 가격의 Gumroad 원화 정산은 10,471원이라 차이는 167원입니다. 건당 차이는 작지만, 정산 주기(Etsy 매주 월)와 최소 지급액(Gumroad $100)이 현금 흐름에는 더 크게 작용합니다.</p></details><details><summary>환율이 오르면 유리한가요?</summary><p>달러로 받은 뒤 원화로 바꾸는 구조라면 환율이 오를 때 원화 환산액이 늘어납니다. 반대로 원화로 바로 정산받는 Gumroad·크몽은 환율 영향을 거의 받지 않습니다. 계산할 때는 정산일 환율을 알 수 없으므로 2~3% 보수적으로 잡아 두는 편이 안전합니다.</p></details><details><summary>세금은 어디서 떼나요?</summary><p>해외 플랫폼이 Merchant of Record(Gumroad·Polar·Payhip·Notion)인 경우 판매세·부가세는 플랫폼이 처리하지만, 한국에서의 소득세 신고는 판매자 몫입니다. Adobe Stock처럼 미국 원천징수 대상인 곳은 W-8BEN 제출 여부에 따라 세율이 달라집니다. 이 글은 세무 조언이 아니므로 매출이 커지면 세무사와 상담하세요.</p></details></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>요율·정산 조건 출처</h2></div>
+    <div class="card-body">
+      <p class="small">Etsy 수수료·정산 주기·Payoneer 요건 — Etsy Help 및 Etsy 셀러 온보딩 화면, 2026-12-15 확인.<br>
+        Gumroad 수수료·최소 $100·원화 정산 — Gumroad Pricing·Help, 2026-12-15 확인.<br>
+        Notion 8% + $0.40, 최소 $20(한국 4만 원), 14일 보류 — Notion Help, 2026-12-15 확인.<br>
+        Polar 5% + $0.50, 수동 출금·7일 보류 — polar.sh/docs, 2026-12-15 확인.<br>
+        Payhip 5% + 카드 처리, 즉시 정산 — payhip.com/pricing, 2026-12-15 확인.<br>
+        크몽 서비스 이용료 구간·결제망 3.3%·출금 절차 — 크몽 전문가센터, 2026-12-15 확인.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>관련 가이드·계산기</h2></div>
+    <div class="card-body"><p class="small"><a href="etsy-vs-gumroad-vs-kmong.html">Etsy vs Gumroad vs 크몽 실수령 비교</a> · <a href="digital-product-pricing-strategy.html">$5·$10·$20 가격대별 수수료 전략</a> · <a href="korea-seller-guide.html">한국 셀러 3단계 정산 구조</a> · <a href="payout-calendar.html">플랫폼별 정산일·최소 지급액</a> · <a href="../index.html#payout">정산 캘린더 계산기</a></p></div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 셀러마진 · 요율 확인 2026-12-15 · 계산 결과는 참고용 추정치이며 수익을 보장하지 않습니다.</p>
+    <p class="mt8"><a href="../index.html">계산기로 돌아가기</a> · <a href="../terms.html">이용약관·환불·개인정보</a></p>
+  </div>
+</footer>
+</body>
+</html>
