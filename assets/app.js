@@ -6,7 +6,7 @@
   'use strict';
 
   var IS_PRO = !!window.SM_PRO;
-  var PURCHASE_URL = window.SM_PURCHASE_URL || 'https://byungsu.gumroad.com/l/sellermargin-pro';
+  var PURCHASE_URL = window.SM_PURCHASE_URL || 'https://soondoopaper.gumroad.com/l/sellermargin-pro';
   var LS_KEY = 'sellermargin.v1.inputs';
   var LS_PRODUCTS = 'sellermargin.v1.products';
 
